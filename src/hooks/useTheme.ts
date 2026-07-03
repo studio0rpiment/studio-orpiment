@@ -5,6 +5,13 @@ export type Theme = 'light' | 'dark'
 const systemTheme = (): Theme =>
   window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
+/** Optional ?theme=light|dark override — handy for previewing either mode
+ *  (and its opening gesture) without changing your OS setting. */
+const urlTheme = (): Theme | null => {
+  const t = new URLSearchParams(window.location.search).get('theme')
+  return t === 'light' || t === 'dark' ? t : null
+}
+
 /**
  * useTheme — action-driven light/dark state.
  *
@@ -16,8 +23,10 @@ const systemTheme = (): Theme =>
  * in tokens.css, so this hook only decides light vs dark, never styling.
  */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(systemTheme)
-  const userChose = useRef(false)
+  const [theme, setTheme] = useState<Theme>(() => urlTheme() ?? systemTheme())
+  // A URL override counts as an explicit choice, so we don't let the system
+  // listener stomp it.
+  const userChose = useRef(urlTheme() !== null)
 
   // Reflect state onto the document (the only side effect).
   useEffect(() => {
