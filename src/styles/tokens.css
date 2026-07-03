@@ -1,12 +1,30 @@
-/* Studio Orpiment Sound — design tokens (shared palette with main site) */
+/* Studio Orpiment Sound — design tokens */
 :root {
-  /* Color */
-  --color-bg:        #F5F4ED;
-  --color-block:     #D9D9D9;
-  --color-orpiment:  #EEBD34;
+  /* Raw palette (shared with main studio-orpiment site) */
+  --color-paper:     #F5F4ED;
   --color-ink:       #2B1810;
+  --color-orpiment:  #EEBD34;
+
+  /* Semantic colors — light is the base; dark inverts below */
+  --color-bg: var(--color-paper);
+  --color-fg: var(--color-ink);
 
   /* Type */
-  --font-display:    'Monstera', 'Rotor Overlay', ui-monospace, monospace;
-  --font-body:       'Rotor Overlay', ui-monospace, monospace;
+  --font-logo:    'Monstera', ui-monospace, monospace; /* logo "SO" ONLY */
+  --font-display: 'Purple Haze', ui-monospace, monospace;
+  --font-body:    'Rotor Overlay', ui-monospace, monospace;
+}
+
+/* Explicit dark theme (set by the toggle via [data-theme="dark"]) */
+[data-theme='dark'] {
+  --color-bg: var(--color-ink);
+  --color-fg: var(--color-paper);
+}
+
+/* System default before/without JS: follow OS when no explicit choice is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: var(--color-ink);
+    --color-fg: var(--color-paper);
+  }
 }

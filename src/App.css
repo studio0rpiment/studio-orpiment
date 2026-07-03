@@ -1,0 +1,6 @@
+.stage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 6rem 1.5rem;
+}
