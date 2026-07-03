@@ -6,9 +6,8 @@
   color: var(--color-fg);
 }
 
-.title__haze,
-.title__rotor {
-  grid-area: 1 / 1;          /* same cell -> crossfade in place */
+.title__haze {
+  grid-area: 1 / 1;          /* the gesture stays centered in the stage */
 }
 
 /* --- Purple Haze display layer (the gesture) --- */
@@ -35,18 +34,23 @@
   pointer-events: none;
 }
 
-/* Resolve fat -> thin across the whole 1.5s; the alpha fade only begins at
-   75% so the type dissolves into place at the very end of the gesture. */
+/* Resolve fat -> thin across the whole 1.5s; the alpha fade begins at 50%
+   so the type spends its second half dissolving into place. */
 @keyframes title-resolve {
   0%   { font-variation-settings: 'wght' 900, 'wdth' 900; opacity: 1; }
-  75%  { opacity: 1; }
+  50%  { opacity: 1; }
   100% { font-variation-settings: 'wght' 100, 'wdth' 100; opacity: 0; }
 }
 
-/* --- Rotor wordmark (the resting state) --- */
+/* --- Rotor wordmark (the resting state), pinned bottom-left --- */
 .title__rotor {
+  position: fixed;
+  left: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 2rem);
+  z-index: 10;
+
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.7rem;
   line-height: 1;
   letter-spacing: 0.01em;
   opacity: 0;                /* hidden until the gesture resolves */
