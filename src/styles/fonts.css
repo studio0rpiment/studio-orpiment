@@ -1,0 +1,21 @@
+/*
+ * Fonts shared with the main studio-orpiment site.
+ *   - Rotor Overlay (variable) — body + wordmark
+ *   - Monstera Bold            — SO logo / display
+ */
+
+@font-face {
+  font-family: 'Rotor Overlay';
+  src: url('../assets/fonts/rotor-Variable_overlay.ttf') ;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Monstera';
+  src: url('../assets/fonts/Monstera-Bold.ttf') ;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

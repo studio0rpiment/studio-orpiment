@@ -7,6 +7,6 @@
   --color-ink:       #2B1810;
 
   /* Type */
-  --font-display:    ui-monospace, monospace;
-  --font-body:       ui-monospace, monospace;
+  --font-display:    'Monstera', 'Rotor Overlay', ui-monospace, monospace;
+  --font-body:       'Rotor Overlay', ui-monospace, monospace;
 }
