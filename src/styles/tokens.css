@@ -1,0 +1,12 @@
+/* Studio Orpiment Sound — design tokens (shared palette with main site) */
+:root {
+  /* Color */
+  --color-bg:        #F5F4ED;
+  --color-block:     #D9D9D9;
+  --color-orpiment:  #EEBD34;
+  --color-ink:       #2B1810;
+
+  /* Type */
+  --font-display:    ui-monospace, monospace;
+  --font-body:       ui-monospace, monospace;
+}
