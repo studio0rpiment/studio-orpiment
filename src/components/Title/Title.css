@@ -20,11 +20,14 @@
   text-align: center;
 
   font-family: var(--font-display);
-  font-size: clamp(13.5rem, 60vw, 63rem);
+  /* Sized in vw so the resolve does the framing: FAT (wdth 900) 'Sound' is
+     ~127vw and overflows both edges (S/d off-screen, but centered); as it
+     resolves to THIN (wdth 100) it narrows to ~88vw and lands in-viewport. */
+  font-size: 28vw;
   line-height: 0.95;
   letter-spacing: -0.01em;
   font-variation-settings: 'wght' 900, 'wdth' 900; /* starts biggest */
-  will-change: font-variation-settings, opacity;
+  will-change: font-variation-settings, opacity, transform;
 }
 
 .title__word {
@@ -48,9 +51,9 @@
 /* Resolve fat -> thin across the whole 1.5s; the alpha fade begins at 50%
    so the type spends its second half dissolving into place. */
 @keyframes title-resolve {
-  0%   { font-variation-settings: 'wght' 900, 'wdth' 900; opacity: 1; }
+  0%   { font-variation-settings: 'wght' 900, 'wdth' 900; opacity: 1; transform: scale(1.4); }
   50%  { opacity: 1; }
-  100% { font-variation-settings: 'wght' 100, 'wdth' 100; opacity: 0; }
+  100% { font-variation-settings: 'wght' 100, 'wdth' 100; opacity: 0; transform: scale(1); }
 }
 
 /* --- Rotor wordmark (the resting state), pinned bottom-left --- */
