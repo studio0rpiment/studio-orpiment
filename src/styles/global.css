@@ -10,6 +10,7 @@ html {
 
 body {
   min-height: 100vh;
+  overflow-x: clip;   /* type can bleed past the edges without a scrollbar */
 }
 
 ::selection {

@@ -12,13 +12,24 @@
 
 /* --- Purple Haze display layer (the gesture) --- */
 .title__haze {
-  max-width: 14ch;
+  /* Words stacked, centered in the viewport. Each word is unconstrained so at
+     its fattest (wdth 900) it spills past the edges rather than wrapping. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 15vw, 15rem);
+  font-size: clamp(13.5rem, 60vw, 63rem);
   line-height: 0.95;
   letter-spacing: -0.01em;
   font-variation-settings: 'wght' 900, 'wdth' 900; /* starts biggest */
   will-change: font-variation-settings, opacity;
+}
+
+.title__word {
+  display: block;
+  white-space: nowrap;
 }
 
 /* Load: resolve biggest -> thin over 1.5s, then hold thin (forwards). */
@@ -54,6 +65,13 @@
   line-height: 1;
   letter-spacing: 0.01em;
   opacity: 0;                /* hidden until the gesture resolves */
+
+  /* Rotor's glyphs all share one advance (0.654em), so it's monospaced by
+     design — we just switch off kerning/ligatures so nothing pulls letters
+     off that fixed grid. */
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: 'kern' off, 'liga' off, 'calt' off;
 }
 
 .title__rotor[data-phase='resolved'] {

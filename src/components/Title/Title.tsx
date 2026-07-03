@@ -1,28 +1,27 @@
-import { useState } from 'react'
 import './Title.css'
 
 type Phase = 'enter' | 'resolved'
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+interface TitleProps {
+  /** True once the opening gesture has resolved (or immediately if reduced motion). */
+  resolved: boolean
+  /** Fired when the resolve animation ends — the action that advances state. */
+  onResolve: () => void
+}
 
 /**
  * Title — the opening gesture.
  *
  * On load the Purple Haze display type starts at its biggest (wght/wdth 900)
- * and resolves to thin over 1.5s. When that animation ENDS — the action that
- * dictates the next state — we move to the 'resolved' phase: the Purple Haze
- * layer alpha-fades out while the Rotor wordmark ("Studio 0rpiment Sound",
- * zero for the O) fades in as the resting state. No timers drive this; the
- * animationend event does.
+ * and resolves to thin over 1.5s, alpha-fading through its second half. When
+ * that animation ENDS (the action) the parent flips to the resolved state:
+ * the Purple Haze layer is held out and the Rotor wordmark takes over.
  *
- * Reduced-motion users skip straight to the resolved wordmark.
+ * State is owned by <App> so the resting content (wordmark + services list)
+ * can reveal together off this same event.
  */
-export default function Title() {
-  const [phase, setPhase] = useState<Phase>(() =>
-    prefersReducedMotion() ? 'resolved' : 'enter',
-  )
+export default function Title({ resolved, onResolve }: TitleProps) {
+  const phase: Phase = resolved ? 'resolved' : 'enter'
 
   return (
     <h1 className="title" aria-label="Studio Orpiment Sound">
@@ -30,9 +29,9 @@ export default function Title() {
         className="title__haze"
         data-phase={phase}
         aria-hidden="true"
-        onAnimationEnd={() => setPhase('resolved')}
+        onAnimationEnd={onResolve}
       >
-        Studio Orpiment Sound
+        <span className="title__word">Sound</span>
       </span>
       <span className="title__rotor" data-phase={phase} aria-hidden="true">
         Studio 0rpiment Sound

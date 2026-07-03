@@ -3,4 +3,5 @@
   display: grid;
   place-items: center;
   padding: 6rem 1.5rem;
+  overflow: visible;         /* let the big type spill out of the stage */
 }
