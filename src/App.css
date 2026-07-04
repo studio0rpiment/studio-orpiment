@@ -22,9 +22,10 @@
   left: 15vw;
   width: 70vw;
   height: var(--eyelid-h);       /* starts matching the open eyelid */
-  fill: var(--w-fill);           /* captured target colour — survives the swap */
+  fill: var(--w-fill);           /* flood colour, then resolves to theme bg */
   overflow: visible;
   animation: lid-flood var(--wipe-dur) ease-in forwards;
+  transition: fill var(--resolve-dur) ease;   /* colour resolve after flood */
 }
 
 .wipe__lid--upper {

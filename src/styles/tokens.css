@@ -31,8 +31,10 @@
   --eyelid-h: 5rem;
   --eyelid-h-shift: 9rem;   /* higher excursion in Shift mode */
 
-  /* Page flip — iris wipe that fills the screen on click, then swaps theme */
+  /* Page flip — lids flood the screen on click, then the fill resolves to the
+     opposite light/dark before the theme swaps underneath. */
   --wipe-dur: 0.7s;
+  --resolve-dur: 0.4s;
 }
 
 /* Explicit dark theme (set by the toggle via [data-theme="dark"]) */

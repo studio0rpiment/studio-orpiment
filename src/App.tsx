@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, TransitionEvent } from 'react'
 import Logo from './components/Logo/Logo'
 import Title from './components/Title/Title'
 import Services from './components/Services/Services'
@@ -12,33 +12,18 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-interface Wipe extends FlipColors {
+interface Wipe {
   y: number
+  flood: string // the bar's colour (the flourish)
+  resolve: string // the opposite theme's background (the landing colour)
+  phase: 'flood' | 'resolve'
 }
 
 export default function App() {
   const { theme, toggle } = useTheme()
-  // Owned here so the wordmark and the services list reveal off the same
-  // gesture. Reduced-motion users start already resolved.
   const [resolved, setResolved] = useState(prefersReducedMotion)
   const [wipe, setWipe] = useState<Wipe | null>(null)
-  // Explicit page colour set by a bar flip; null = follow the light/dark theme.
-  const [pageColor, setPageColor] = useState<FlipColors | null>(null)
-  // Hover stays locked until the pointer actually moves/clicks, so a resting
-  // cursor doesn't auto-open the eye on load or right after a flip.
   const [locked, setLocked] = useState(true)
-
-  // Apply / clear the page-colour override on the root.
-  useEffect(() => {
-    const root = document.documentElement
-    if (pageColor) {
-      root.style.setProperty('--color-bg', pageColor.bg)
-      root.style.setProperty('--color-fg', pageColor.ink)
-    } else {
-      root.style.removeProperty('--color-bg')
-      root.style.removeProperty('--color-fg')
-    }
-  }, [pageColor])
 
   // Release the hover lock on the first real pointer activity.
   useEffect(() => {
@@ -53,24 +38,26 @@ export default function App() {
   }, [locked])
 
   const flipPage = (clientY: number, colors: FlipColors) => {
+    // The landing colour is the opposite theme's background = current fg.
+    const resolve = getComputedStyle(document.documentElement).color
     if (prefersReducedMotion()) {
-      setPageColor(colors)
+      toggle()
       setLocked(true)
       return
     }
-    setWipe({ y: clientY, ...colors })
+    setWipe({ y: clientY, flood: colors.bg, resolve, phase: 'flood' })
   }
 
-  // The theme toggle drops any colour override, then swaps light/dark.
-  const toggleTheme = () => {
-    setPageColor(null)
+  // Lids finished flooding → resolve the fill from the bar's colour to the
+  // opposite theme's background.
+  const onFloodEnd = () => {
+    setWipe((w) => (w ? { ...w, phase: 'resolve' } : w))
+  }
+
+  // Fill resolve done → swap the theme underneath, let it paint, drop overlay.
+  const onResolveEnd = (e: TransitionEvent) => {
+    if (e.propertyName !== 'fill') return
     toggle()
-  }
-
-  // Lids finished flooding: adopt the new page colour underneath the still-
-  // covering overlay, let it paint, THEN drop the overlay and lock hover.
-  const finishFlip = () => {
-    if (wipe) setPageColor({ bg: wipe.bg, ink: wipe.ink })
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         setWipe(null)
@@ -79,10 +66,12 @@ export default function App() {
     )
   }
 
+  const fill = wipe ? (wipe.phase === 'flood' ? wipe.flood : wipe.resolve) : ''
+
   return (
     <>
       <Logo />
-      <ThemeToggle theme={theme} onToggle={toggleTheme} />
+      <ThemeToggle theme={theme} onToggle={toggle} />
       <main className="stage">
         <Title resolved={resolved} onResolve={() => setResolved(true)} />
       </main>
@@ -91,14 +80,15 @@ export default function App() {
       {wipe && (
         <div
           className="wipe"
-          style={{ '--wy': `${wipe.y}px`, '--w-fill': wipe.bg } as CSSProperties}
+          style={{ '--wy': `${wipe.y}px`, '--w-fill': fill } as CSSProperties}
         >
           <svg
             className="wipe__lid wipe__lid--upper"
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
             aria-hidden="true"
-            onAnimationEnd={finishFlip}
+            onAnimationEnd={onFloodEnd}
+            onTransitionEnd={onResolveEnd}
           >
             <path d="M0 100H100C82 100 64 0 50 0C36 0 18 100 0 100Z" />
           </svg>

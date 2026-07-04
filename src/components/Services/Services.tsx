@@ -133,14 +133,16 @@ export default function Services({
           return
         }
         const idx = Number(li.dataset.index)
+        setOpenSet(new Set())
         onFlipPage(e.clientY, resolveColors(SERVICES[idx]))
         return
       }
       const idx = barFromPoint(e.clientX, e.clientY)
       if (idx == null) {
-        setOpenSet(new Set())
+        setOpenSet(new Set()) // empty space closes the bubbles
         return
       }
+      setOpenSet(new Set())
       onFlipPage(e.clientY, resolveColors(SERVICES[idx]))
     }
     window.addEventListener('click', onClick)
