@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * usePull — maps a vertical pull/drag on the page to how many items are
- * "flipped", rippling as the finger moves. Pulling down flips the items
- * top-to-bottom; ending the gesture springs them back.
+ * usePull — maps a vertical pull/drag on the page to the SINGLE active item at
+ * the ripple front, so only one is open at a time (the previous shuts as the
+ * ripple moves on). Pulling further down advances the active index; ending the
+ * gesture clears it (returns null).
  *
- * Action-driven: touch events set the count and touchend resets it to 0. No
- * timers — the reset is the touchend action, and the spring-back is the CSS
- * transition already on the letters. Also, registering a touch listener here
- * enables :active (hold-to-flip) on iOS as a side benefit.
+ * Action-driven: touch events set the index and touchend resets it. No timers —
+ * the reset is the touchend action, and the spring-back is the CSS transition.
+ * Also, registering a touch listener here enables :active (hold-to-flip) on iOS.
  */
-export function usePull(count: number, threshold = 220) {
-  const [flipped, setFlipped] = useState(0)
+export function usePull(count: number, threshold = 220): number | null {
+  const [active, setActive] = useState<number | null>(null)
   const startY = useRef<number | null>(null)
 
   useEffect(() => {
@@ -21,15 +21,19 @@ export function usePull(count: number, threshold = 220) {
     const onMove = (e: TouchEvent) => {
       if (startY.current == null) return
       const dy = (e.touches[0]?.clientY ?? startY.current) - startY.current
+      if (dy <= 0) {
+        setActive(null)
+        return
+      }
       // Suppress iOS pull-to-refresh so the flip owns the downward pull. Only
       // for single-finger drags, so pinch-zoom is untouched.
-      if (dy > 0 && e.touches.length === 1 && e.cancelable) e.preventDefault()
-      const p = Math.max(0, Math.min(1, dy / threshold)) // downward pull only
-      setFlipped(Math.round(p * count))
+      if (e.touches.length === 1 && e.cancelable) e.preventDefault()
+      const p = Math.min(1, dy / threshold)
+      setActive(Math.min(count - 1, Math.floor(p * count)))
     }
     const onEnd = () => {
       startY.current = null
-      setFlipped(0)
+      setActive(null)
     }
 
     window.addEventListener('touchstart', onStart, { passive: true })
@@ -45,5 +49,5 @@ export function usePull(count: number, threshold = 220) {
     }
   }, [count, threshold])
 
-  return flipped
+  return active
 }

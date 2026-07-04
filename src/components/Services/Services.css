@@ -14,6 +14,12 @@
   opacity: 1;
 }
 
+/* Hover lock — suppress all pointer interaction until the cursor moves/clicks,
+   so a resting pointer doesn't auto-open the eye on load or after a flip. */
+.services[data-locked='true'] {
+  pointer-events: none;
+}
+
 .services__list {
   margin: 0;
   padding: 0;
@@ -25,6 +31,9 @@
 
 /* Each line: a thin, full-width bar. */
 .services__bar {
+  position: relative;
+  isolation: isolate;                    /* keep the eyelid's z-order local */
+  overflow: visible;                     /* let the arch rise past the bar */
   width: 100%;
   /* Fill bleeds to the viewport edge; only the text is inset to sit under the
      toggle. Vertical padding stays 0 so the bars remain thin. */
@@ -45,8 +54,41 @@
   /* At rest every bar is the page color (text only, no visible fill). */
   background: transparent;
   color: var(--color-fg);
-  /* The bar flips its rotation instantly; the per-letter transition below is
-     what you see, so the color invert also stays instant. */
+  transition: background-color 0s, color 0s;   /* revert instantly on close */
+}
+
+/* Eyelid — an ogee lobe hanging off the rectangle's BOTTOM line, opening
+   DOWNWARD over the centre 70% of the width (15vw..85vw = page centre). It's an
+   SVG path rather than an ellipse so the curve has HORIZONTAL tangents where it
+   meets the line — concave near the edges (eases into the line), convex at the
+   bottom. It scales open vertically; closed = a flat line on the bottom edge. */
+.services__eyelid {
+  position: absolute;
+  left: 15vw;
+  width: 70vw;
+  height: var(--eyelid-h);
+  z-index: 0;
+  fill: var(--color-fg);
+  /* Pointer-aware, but only the painted OPEN aperture captures (SVG
+     visiblePainted); a closed lobe has no area. So while the cursor is inside
+     the open eye it stays open, and the moment it crosses outside it hands off
+     to the bar beneath. */
+  pointer-events: auto;
+  overflow: visible;
+  transform: scaleY(0);                   /* closed */
+  transition: transform 0s;               /* CLOSE is immediate (snaps shut) */
+}
+
+/* Lower lid hangs off the bottom line and opens downward. */
+.services__eyelid--lower {
+  top: 100%;
+  transform-origin: top center;
+}
+
+/* Upper lid sits on the top line and opens upward (mirrored path). */
+.services__eyelid--upper {
+  bottom: 100%;
+  transform-origin: bottom center;
 }
 
 /* Each letter inherits the bar's rotation but eases it on its own clock, with
@@ -54,6 +96,8 @@
    word. This is the hook for controlling glyphs individually. */
 .services__letter {
   display: inline-block;
+  position: relative;
+  z-index: 1;                            /* text stays above the eyelid fill */
   transition: font-variation-settings var(--rotate-dur) var(--rotate-ease);
   /* This delay governs the LEAVE (returning to rest): front-to-back. */
   transition-delay: calc(var(--i) * var(--rotate-stagger));
@@ -70,12 +114,21 @@
   transition-delay: calc((var(--n) - 1 - var(--i)) * var(--rotate-stagger));
 }
 
-/* Flipped inverts the bar (instant). */
+/* Flipped: the rectangle fill appears (straight top) and its bottom-line
+   eyelid opens downward over the centre 50%. */
 .services__bar:hover,
 .services__bar:active,
 .services__bar[data-flip='true'] {
   background: var(--color-fg);
   color: var(--color-bg);
+  transition: background-color 0s, color 0s;   /* invert instantly on open */
+}
+
+.services__bar:hover .services__eyelid,
+.services__bar:active .services__eyelid,
+.services__bar[data-flip='true'] .services__eyelid {
+  transform: scaleY(1);                                /* open */
+  transition: transform var(--rotate-dur) ease-out;    /* OPEN animates */
 }
 
 /* First line ("musical post production"): rest upright, spin to 180° flipped. */
@@ -97,7 +150,8 @@
 
 /* Reduced motion: no spin — hold each line at its resting rotation. */
 @media (prefers-reduced-motion: reduce) {
-  .services__letter {
+  .services__letter,
+  .services__eyelid {
     transition: none;
   }
   .services__bar:first-child:hover,
