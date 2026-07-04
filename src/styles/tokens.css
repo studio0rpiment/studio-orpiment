@@ -22,7 +22,8 @@
   /* Layout — shared corner inset (logo, toggle, wordmark, services edge) */
   --edge: clamp(1rem, 2.5vw, 2rem);
 
-  /* Motion — services letter-rotation timing (hover spin) */
+  /* Motion — services word slide + letter-rotation timing */
+  --word-dur:       0.45s;
   --rotate-dur:     0.4s;
   --rotate-ease:    cubic-bezier(0.34, 1.56, 0.64, 1); /* ease-out w/ overshoot */
   --rotate-stagger: 0.03s;                              /* per-letter delay */

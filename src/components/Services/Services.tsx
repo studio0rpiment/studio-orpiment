@@ -71,6 +71,8 @@ export default function Services({
   const shiftRef = useRef(false)
   const lockedRef = useRef(locked)
   lockedRef.current = locked
+  const openRef = useRef(openSet)
+  openRef.current = openSet
 
   // Which bar does a point map to? (cursor-nearest aperture, gated to the
   // aperture band vertically). null = outside the interactive region.
@@ -80,7 +82,9 @@ export default function Services({
     const rect = ul.getBoundingClientRect()
     const remPx =
       parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
-    const margin = 9.5 * remPx // ~ excursion, so the band covers the apertures
+    // Closed: the hit zone is just the thin bar. Open: expand to cover the
+    // open apertures so moving over them keeps them active.
+    const margin = openRef.current.size ? 9.5 * remPx : 0
     if (clientY < rect.top - margin || clientY > rect.bottom + margin) return null
     const xvw = (clientX / window.innerWidth) * 100
     const idx = Math.round((xvw - FIRST_CENTER) / CENTER_STEP)
@@ -111,11 +115,18 @@ export default function Services({
   // DEFAULT mode: foreground + latch the cursor-nearest bar as you move.
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
-      if (lockedRef.current || shiftRef.current) return
+      if (lockedRef.current) return
       const idx = barFromPoint(e.clientX, e.clientY)
-      if (idx == null) return
-      setTopIndex(idx)
-      setOpenSet((prev) => (prev.has(idx) ? prev : new Set(prev).add(idx)))
+      if (shiftRef.current) {
+        if (idx == null) setTopIndex(null) // left the band
+        return
+      }
+      setTopIndex(idx) // null when outside the band → nothing active
+      if (idx != null) {
+        setOpenSet((prev) => (prev.has(idx) ? prev : new Set(prev).add(idx)))
+      } else {
+        setOpenSet((prev) => (prev.size ? new Set() : prev)) // empty space closes all
+      }
     }
     window.addEventListener('pointermove', onMove)
     return () => window.removeEventListener('pointermove', onMove)
@@ -134,15 +145,18 @@ export default function Services({
         }
         const idx = Number(li.dataset.index)
         setOpenSet(new Set())
+        setTopIndex(null)
         onFlipPage(e.clientY, resolveColors(SERVICES[idx]))
         return
       }
       const idx = barFromPoint(e.clientX, e.clientY)
       if (idx == null) {
         setOpenSet(new Set()) // empty space closes the bubbles
+        setTopIndex(null)
         return
       }
       setOpenSet(new Set())
+      setTopIndex(null)
       onFlipPage(e.clientY, resolveColors(SERVICES[idx]))
     }
     window.addEventListener('click', onClick)
@@ -155,6 +169,7 @@ export default function Services({
       data-resolved={resolved}
       data-locked={locked}
       data-shift={shift}
+      data-active={topIndex !== null}
       style={{ '--last': LAST } as CSSProperties}
     >
       <ul className="services__list" ref={listRef}>
@@ -180,7 +195,7 @@ export default function Services({
               }}
               style={vars as CSSProperties}
             >
-              {letters(s.label)}
+              <span className="services__word">{letters(s.label)}</span>
               <svg
                 className="services__eyelid services__eyelid--upper"
                 viewBox="0 0 100 100"

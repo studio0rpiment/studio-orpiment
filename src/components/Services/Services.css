@@ -98,10 +98,23 @@
   z-index: 2;
 }
 
-.services__letter {
+/* Words sit on the right by default. When a bar is active (hovered), the OTHER
+   words shoot to the far left; the active one stays right. translateX uses the
+   word's own width (100%), so it lands flush at any length. */
+.services__word {
   display: inline-block;
   position: relative;
   z-index: 1;                            /* text stays above the eyelid fill */
+  transform: translateX(0);
+  transition: transform var(--word-dur) ease;
+}
+
+.services[data-active='true'] .services__bar:not([data-top='true']) .services__word {
+  transform: translateX(calc(100% + 2 * var(--edge) - 100vw));
+}
+
+.services__letter {
+  display: inline-block;
   transition: font-variation-settings var(--rotate-dur) var(--rotate-ease);
   transition-delay: calc(var(--i) * var(--rotate-stagger));   /* LEAVE */
 }
@@ -133,12 +146,12 @@
   transition: transform var(--rotate-dur) ease-out;    /* OPEN animates */
 }
 
-/* First line: rest upright, spin to 180° when open. */
+/* First line ("musical post production"): full 360° spin so it lands readable. */
 .services__bar:first-child[data-open='true'],
 .services__bar:first-child[data-flip='true'],
 .services[data-shift='true'] .services__bar:first-child:hover,
 .services[data-shift='true'] .services__bar:first-child:active {
-  font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
+  font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 360;
 }
 
 /* The other lines: rest at 180°, spin upright (0°) when open. */
