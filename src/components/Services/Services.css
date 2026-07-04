@@ -36,7 +36,8 @@
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: lowercase;
-  font-variation-settings: 'wght' var(--svc-wght); /* + a touch heavier in light */
+  /* RTTX is Rotor's rotation axis (0–360); rest at 0, spin to 180 on hover. */
+  font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 0;
   font-kerning: none;
   font-variant-ligatures: none;
   font-feature-settings: 'kern' off, 'liga' off, 'calt' off;
@@ -44,11 +45,53 @@
   /* At rest every bar is the page color (text only, no visible fill). */
   background: transparent;
   color: var(--color-fg);
-  /* No transition — the invert should snap the instant the pointer lands. */
+  /* The bar flips its rotation instantly; the per-letter transition below is
+     what you see, so the color invert also stays instant. */
 }
 
-/* Hover inverts that single bar, instantly. */
+/* Each letter inherits the bar's rotation but eases it on its own clock, with
+   a per-letter delay (--i * --rotate-stagger) so the flip ripples across the
+   word. This is the hook for controlling glyphs individually. */
+.services__letter {
+  display: inline-block;
+  transition: font-variation-settings var(--rotate-dur) var(--rotate-ease);
+  /* This delay governs the LEAVE (returning to rest): front-to-back. */
+  transition-delay: calc(var(--i) * var(--rotate-stagger));
+}
+
+/* The hover state's delay governs the ENTER: back-to-front (last letter first). */
+.services__bar:hover .services__letter {
+  transition-delay: calc((var(--n) - 1 - var(--i)) * var(--rotate-stagger));
+}
+
+/* Hover always inverts the bar (instant). */
 .services__bar:hover {
   background: var(--color-fg);
   color: var(--color-bg);
+}
+
+/* First line ("musical post production"): rest upright, spin to 180° on hover. */
+.services__bar:first-child:hover {
+  font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
+}
+
+/* The other lines: rest at 180°, spin upright (0°) on hover. */
+.services__bar:not(:first-child) {
+  font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
+}
+.services__bar:not(:first-child):hover {
+  font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 0;
+}
+
+/* Reduced motion: no spin — hold each line at its resting rotation. */
+@media (prefers-reduced-motion: reduce) {
+  .services__letter {
+    transition: none;
+  }
+  .services__bar:first-child:hover {
+    font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 0;
+  }
+  .services__bar:not(:first-child):hover {
+    font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
+  }
 }
