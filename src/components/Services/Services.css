@@ -38,15 +38,15 @@
   font-kerning: none;
   font-variant-ligatures: none;
   font-feature-settings: 'kern' off, 'liga' off, 'calt' off;
+
+  /* At rest every bar is the page color (text only, no visible fill). */
+  background: transparent;
+  color: var(--color-fg);
+  /* No transition — the invert should snap the instant the pointer lands. */
 }
 
-/* Alternating fill: odd bars inverted, even bars on the page color. */
-.services__bar:nth-child(odd) {
+/* Hover inverts that single bar, instantly. */
+.services__bar:hover {
   background: var(--color-fg);
   color: var(--color-bg);
-}
-
-.services__bar:nth-child(even) {
-  background: transparent;               /* shows the page color */
-  color: var(--color-fg);
 }
