@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { usePull } from '../../hooks/usePull'
 import './Services.css'
 
 interface ServicesProps {
@@ -37,13 +38,17 @@ function letters(text: string) {
  * per-letter stagger. First line spins upright→180°, the rest 180°→upright.
  */
 export default function Services({ resolved }: ServicesProps) {
+  // Pull-down on the page flips the bars top-to-bottom, rippling with the drag.
+  const pullFlipped = usePull(SERVICES.length)
+
   return (
     <aside className="services" data-resolved={resolved}>
       <ul className="services__list">
-        {SERVICES.map((s) => (
+        {SERVICES.map((s, idx) => (
           <li
             key={s}
             className="services__bar"
+            data-flip={idx < pullFlipped}
             style={{ '--n': [...s].length } as CSSProperties}
           >
             {letters(s)}

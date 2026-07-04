@@ -59,27 +59,39 @@
   transition-delay: calc(var(--i) * var(--rotate-stagger));
 }
 
-/* The hover state's delay governs the ENTER: back-to-front (last letter first). */
-.services__bar:hover .services__letter {
+/* The "flipped" state fires from any of three triggers, all sharing visuals:
+     :hover                 desktop pointer
+     :active                touch hold-to-flip (also enabled on iOS by usePull)
+     [data-flip='true']     pull-down gesture rippling the bars
+   The ENTER delay governs those: back-to-front (last letter first). */
+.services__bar:hover .services__letter,
+.services__bar:active .services__letter,
+.services__bar[data-flip='true'] .services__letter {
   transition-delay: calc((var(--n) - 1 - var(--i)) * var(--rotate-stagger));
 }
 
-/* Hover always inverts the bar (instant). */
-.services__bar:hover {
+/* Flipped inverts the bar (instant). */
+.services__bar:hover,
+.services__bar:active,
+.services__bar[data-flip='true'] {
   background: var(--color-fg);
   color: var(--color-bg);
 }
 
-/* First line ("musical post production"): rest upright, spin to 180° on hover. */
-.services__bar:first-child:hover {
+/* First line ("musical post production"): rest upright, spin to 180° flipped. */
+.services__bar:first-child:hover,
+.services__bar:first-child:active,
+.services__bar:first-child[data-flip='true'] {
   font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
 }
 
-/* The other lines: rest at 180°, spin upright (0°) on hover. */
+/* The other lines: rest at 180°, spin upright (0°) when flipped. */
 .services__bar:not(:first-child) {
   font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
 }
-.services__bar:not(:first-child):hover {
+.services__bar:not(:first-child):hover,
+.services__bar:not(:first-child):active,
+.services__bar:not(:first-child)[data-flip='true'] {
   font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 0;
 }
 
@@ -88,10 +100,14 @@
   .services__letter {
     transition: none;
   }
-  .services__bar:first-child:hover {
+  .services__bar:first-child:hover,
+  .services__bar:first-child:active,
+  .services__bar:first-child[data-flip='true'] {
     font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 0;
   }
-  .services__bar:not(:first-child):hover {
+  .services__bar:not(:first-child):hover,
+  .services__bar:not(:first-child):active,
+  .services__bar:not(:first-child)[data-flip='true'] {
     font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
   }
 }
