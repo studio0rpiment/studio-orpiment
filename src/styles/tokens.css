@@ -9,6 +9,11 @@
   --color-bg: var(--color-paper);
   --color-fg: var(--color-ink);
 
+  /* Services text — light mode gets a touch larger/heavier to compensate for
+     thin type reading lighter on a light background. Dark reverts below. */
+  --svc-size: 0.76rem;
+  --svc-wght: 330;
+
   /* Type */
   --font-logo:    'Monstera', ui-monospace, monospace; /* logo "SO" ONLY */
   --font-display: 'Purple Haze', ui-monospace, monospace;
@@ -22,6 +27,8 @@
 [data-theme='dark'] {
   --color-bg: var(--color-ink);
   --color-fg: var(--color-paper);
+  --svc-size: 0.7rem;
+  --svc-wght: 250;
 }
 
 /* System default before/without JS: follow OS when no explicit choice is set */
@@ -29,5 +36,7 @@
   :root:not([data-theme]) {
     --color-bg: var(--color-ink);
     --color-fg: var(--color-paper);
+    --svc-size: 0.7rem;
+    --svc-wght: 250;
   }
 }

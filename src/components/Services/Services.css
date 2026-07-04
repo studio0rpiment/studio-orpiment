@@ -30,11 +30,11 @@
   text-align: right;
 
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: var(--svc-size);            /* light mode is slightly larger */
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: lowercase;
-  font-variation-settings: 'wght' 250;   /* thin, a touch heavier */
+  font-variation-settings: 'wght' var(--svc-wght); /* + a touch heavier in light */
   font-kerning: none;
   font-variant-ligatures: none;
   font-feature-settings: 'kern' off, 'liga' off, 'calt' off;
