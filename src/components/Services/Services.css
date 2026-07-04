@@ -14,8 +14,7 @@
   opacity: 1;
 }
 
-/* Hover lock — suppress all pointer interaction until the cursor moves/clicks,
-   so a resting pointer doesn't auto-open the eye on load or after a flip. */
+/* Hover lock — suppress Shift-mode :hover until the pointer moves/clicks. */
 .services[data-locked='true'] {
   pointer-events: none;
 }
@@ -35,116 +34,121 @@
   isolation: isolate;                    /* keep the eyelid's z-order local */
   overflow: visible;                     /* let the arch rise past the bar */
   width: 100%;
-  /* Fill bleeds to the viewport edge; only the text is inset to sit under the
-     toggle. Vertical padding stays 0 so the bars remain thin. */
   padding: 0 var(--edge) 0 0;
   text-align: right;
 
   font-family: var(--font-body);
-  font-size: var(--svc-size);            /* light mode is slightly larger */
+  font-size: var(--svc-size);
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: lowercase;
-  /* RTTX is Rotor's rotation axis (0–360); rest at 0, spin to 180 on hover. */
   font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 0;
   font-kerning: none;
   font-variant-ligatures: none;
   font-feature-settings: 'kern' off, 'liga' off, 'calt' off;
 
-  /* At rest every bar is the page color (text only, no visible fill). */
+  /* Per-bar aperture colours (default = theme inverse; overridden per bar). */
+  --bar-bg: var(--color-fg);
+  --bar-ink: var(--color-bg);
+
   background: transparent;
   color: var(--color-fg);
   transition: background-color 0s, color 0s;   /* revert instantly on close */
 }
 
-/* Eyelid — an ogee lobe hanging off the rectangle's BOTTOM line, opening
-   DOWNWARD over the centre 70% of the width (15vw..85vw = page centre). It's an
-   SVG path rather than an ellipse so the curve has HORIZONTAL tangents where it
-   meets the line — concave near the edges (eases into the line), convex at the
-   bottom. It scales open vertically; closed = a flat line on the bottom edge. */
+/* Eyelid — ogee lobe hanging off a line, opening as a half-eye. */
 .services__eyelid {
   position: absolute;
-  left: 15vw;
-  width: 70vw;
-  height: var(--eyelid-h);
+  /* DEFAULT: smaller (45vw) apertures staggered left→right down the list, with
+     a higher excursion. --bi = bar index, --last = count-1. */
+  left: calc(var(--bi) / var(--last) * (100vw - 45vw));
+  width: 45vw;
+  height: var(--eyelid-h-shift);
   z-index: 0;
-  fill: var(--color-fg);
-  /* Pointer-aware, but only the painted OPEN aperture captures (SVG
-     visiblePainted); a closed lobe has no area. So while the cursor is inside
-     the open eye it stays open, and the moment it crosses outside it hands off
-     to the bar beneath. */
-  pointer-events: auto;
+  fill: var(--bar-bg);
+  /* Non-interactive by default — the foreground bar is chosen by cursor
+     proximity in JS, so overlapping apertures never steal the pointer. */
+  pointer-events: none;
   overflow: visible;
   transform: scaleY(0);                   /* closed */
   transition: transform 0s;               /* CLOSE is immediate (snaps shut) */
 }
 
-/* Lower lid hangs off the bottom line and opens downward. */
 .services__eyelid--lower {
   top: 100%;
   transform-origin: top center;
 }
 
-/* Upper lid sits on the top line and opens upward (mirrored path). */
 .services__eyelid--upper {
   bottom: 100%;
   transform-origin: bottom center;
 }
 
-/* Each letter inherits the bar's rotation but eases it on its own clock, with
-   a per-letter delay (--i * --rotate-stagger) so the flip ripples across the
-   word. This is the hook for controlling glyphs individually. */
+/* Shift held: full-width, centred aperture; single-open hand-off (JS: no
+   latch). The open lobe is pointer-aware so hovering it keeps the bar open. */
+.services[data-shift='true'] .services__eyelid {
+  left: 15vw;
+  width: 70vw;
+  height: var(--eyelid-h);
+  pointer-events: auto;
+}
+
+/* The foregrounded bar rides on top of the overlapping ones. */
+.services__bar[data-top='true'] {
+  z-index: 2;
+}
+
 .services__letter {
   display: inline-block;
   position: relative;
   z-index: 1;                            /* text stays above the eyelid fill */
   transition: font-variation-settings var(--rotate-dur) var(--rotate-ease);
-  /* This delay governs the LEAVE (returning to rest): front-to-back. */
-  transition-delay: calc(var(--i) * var(--rotate-stagger));
+  transition-delay: calc(var(--i) * var(--rotate-stagger));   /* LEAVE */
 }
 
-/* The "flipped" state fires from any of three triggers, all sharing visuals:
-     :hover                 desktop pointer
-     :active                touch hold-to-flip (also enabled on iOS by usePull)
-     [data-flip='true']     pull-down gesture rippling the bars
-   The ENTER delay governs those: back-to-front (last letter first). */
-.services__bar:hover .services__letter,
-.services__bar:active .services__letter,
-.services__bar[data-flip='true'] .services__letter {
+/* --- OPEN state ---
+   Triggers: [data-open] = default latch (JS, cursor-nearest); [data-flip] =
+   pull ripple; and Shift-mode :hover/:active for the single-open mode. */
+.services__bar[data-open='true'] .services__letter,
+.services__bar[data-flip='true'] .services__letter,
+.services[data-shift='true'] .services__bar:hover .services__letter,
+.services[data-shift='true'] .services__bar:active .services__letter {
   transition-delay: calc((var(--n) - 1 - var(--i)) * var(--rotate-stagger));
 }
 
-/* Flipped: the rectangle fill appears (straight top) and its bottom-line
-   eyelid opens downward over the centre 50%. */
-.services__bar:hover,
-.services__bar:active,
-.services__bar[data-flip='true'] {
-  background: var(--color-fg);
-  color: var(--color-bg);
-  transition: background-color 0s, color 0s;   /* invert instantly on open */
+.services__bar[data-open='true'],
+.services__bar[data-flip='true'],
+.services[data-shift='true'] .services__bar:hover,
+.services[data-shift='true'] .services__bar:active {
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+  transition: background-color 0s, color 0s;
 }
 
-.services__bar:hover .services__eyelid,
-.services__bar:active .services__eyelid,
-.services__bar[data-flip='true'] .services__eyelid {
+.services__bar[data-open='true'] .services__eyelid,
+.services__bar[data-flip='true'] .services__eyelid,
+.services[data-shift='true'] .services__bar:hover .services__eyelid,
+.services[data-shift='true'] .services__bar:active .services__eyelid {
   transform: scaleY(1);                                /* open */
   transition: transform var(--rotate-dur) ease-out;    /* OPEN animates */
 }
 
-/* First line ("musical post production"): rest upright, spin to 180° flipped. */
-.services__bar:first-child:hover,
-.services__bar:first-child:active,
-.services__bar:first-child[data-flip='true'] {
+/* First line: rest upright, spin to 180° when open. */
+.services__bar:first-child[data-open='true'],
+.services__bar:first-child[data-flip='true'],
+.services[data-shift='true'] .services__bar:first-child:hover,
+.services[data-shift='true'] .services__bar:first-child:active {
   font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
 }
 
-/* The other lines: rest at 180°, spin upright (0°) when flipped. */
+/* The other lines: rest at 180°, spin upright (0°) when open. */
 .services__bar:not(:first-child) {
   font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
 }
-.services__bar:not(:first-child):hover,
-.services__bar:not(:first-child):active,
-.services__bar:not(:first-child)[data-flip='true'] {
+.services__bar:not(:first-child)[data-open='true'],
+.services__bar:not(:first-child)[data-flip='true'],
+.services[data-shift='true'] .services__bar:not(:first-child):hover,
+.services[data-shift='true'] .services__bar:not(:first-child):active {
   font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 0;
 }
 
@@ -154,14 +158,16 @@
   .services__eyelid {
     transition: none;
   }
-  .services__bar:first-child:hover,
-  .services__bar:first-child:active,
-  .services__bar:first-child[data-flip='true'] {
+  .services__bar:first-child[data-open='true'],
+  .services__bar:first-child[data-flip='true'],
+  .services[data-shift='true'] .services__bar:first-child:hover,
+  .services[data-shift='true'] .services__bar:first-child:active {
     font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 0;
   }
-  .services__bar:not(:first-child):hover,
-  .services__bar:not(:first-child):active,
-  .services__bar:not(:first-child)[data-flip='true'] {
+  .services__bar:not(:first-child)[data-open='true'],
+  .services__bar:not(:first-child)[data-flip='true'],
+  .services[data-shift='true'] .services__bar:not(:first-child):hover,
+  .services[data-shift='true'] .services__bar:not(:first-child):active {
     font-variation-settings: 'wght' var(--svc-wght), 'RTTX' 180;
   }
 }

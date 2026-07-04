@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import type { CSSProperties, MouseEvent } from 'react'
+import type { CSSProperties } from 'react'
 import Logo from './components/Logo/Logo'
 import Title from './components/Title/Title'
 import Services from './components/Services/Services'
+import type { FlipColors } from './components/Services/Services'
 import ThemeToggle from './components/ThemeToggle/ThemeToggle'
 import { useTheme } from './hooks/useTheme'
 import './App.css'
@@ -11,9 +12,8 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-interface Wipe {
+interface Wipe extends FlipColors {
   y: number
-  color: string // captured target colour, so it survives the theme swap
 }
 
 export default function App() {
@@ -22,9 +22,23 @@ export default function App() {
   // gesture. Reduced-motion users start already resolved.
   const [resolved, setResolved] = useState(prefersReducedMotion)
   const [wipe, setWipe] = useState<Wipe | null>(null)
+  // Explicit page colour set by a bar flip; null = follow the light/dark theme.
+  const [pageColor, setPageColor] = useState<FlipColors | null>(null)
   // Hover stays locked until the pointer actually moves/clicks, so a resting
   // cursor doesn't auto-open the eye on load or right after a flip.
   const [locked, setLocked] = useState(true)
+
+  // Apply / clear the page-colour override on the root.
+  useEffect(() => {
+    const root = document.documentElement
+    if (pageColor) {
+      root.style.setProperty('--color-bg', pageColor.bg)
+      root.style.setProperty('--color-fg', pageColor.ink)
+    } else {
+      root.style.removeProperty('--color-bg')
+      root.style.removeProperty('--color-fg')
+    }
+  }, [pageColor])
 
   // Release the hover lock on the first real pointer activity.
   useEffect(() => {
@@ -38,22 +52,25 @@ export default function App() {
     }
   }, [locked])
 
-  const flipPage = (e: MouseEvent) => {
-    // Resolve --color-fg to a concrete colour (html's computed `color`), so the
-    // captured value is a real rgb() that survives the theme swap.
-    const color = getComputedStyle(document.documentElement).color
+  const flipPage = (clientY: number, colors: FlipColors) => {
     if (prefersReducedMotion()) {
-      toggle()
+      setPageColor(colors)
       setLocked(true)
       return
     }
-    setWipe({ y: e.clientY, color })
+    setWipe({ y: clientY, ...colors })
   }
 
-  // Called when the lids finish flooding. Swap the theme underneath the still-
-  // covering overlay, let the new theme paint, THEN drop the overlay and lock.
-  const finishFlip = () => {
+  // The theme toggle drops any colour override, then swaps light/dark.
+  const toggleTheme = () => {
+    setPageColor(null)
     toggle()
+  }
+
+  // Lids finished flooding: adopt the new page colour underneath the still-
+  // covering overlay, let it paint, THEN drop the overlay and lock hover.
+  const finishFlip = () => {
+    if (wipe) setPageColor({ bg: wipe.bg, ink: wipe.ink })
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         setWipe(null)
@@ -65,7 +82,7 @@ export default function App() {
   return (
     <>
       <Logo />
-      <ThemeToggle theme={theme} onToggle={toggle} />
+      <ThemeToggle theme={theme} onToggle={toggleTheme} />
       <main className="stage">
         <Title resolved={resolved} onResolve={() => setResolved(true)} />
       </main>
@@ -74,9 +91,7 @@ export default function App() {
       {wipe && (
         <div
           className="wipe"
-          style={
-            { '--wy': `${wipe.y}px`, '--w-fill': wipe.color } as CSSProperties
-          }
+          style={{ '--wy': `${wipe.y}px`, '--w-fill': wipe.bg } as CSSProperties}
         >
           <svg
             className="wipe__lid wipe__lid--upper"

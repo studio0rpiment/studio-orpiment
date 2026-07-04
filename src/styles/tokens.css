@@ -29,6 +29,7 @@
 
   /* Eyelid — open depth of the downward lobe (peak at page center) */
   --eyelid-h: 5rem;
+  --eyelid-h-shift: 9rem;   /* higher excursion in Shift mode */
 
   /* Page flip — iris wipe that fills the screen on click, then swaps theme */
   --wipe-dur: 0.7s;
