@@ -1,24 +1,10 @@
 .services {
   position: fixed;
+  left: 0;
+  right: 0;
   top: 50%;
-  right: clamp(1rem, 2.5vw, 2rem);
   transform: translateY(-50%);
-  z-index: 10;
-
-  text-align: right;
-  color: var(--color-fg);
-
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  line-height: 1.7;
-  letter-spacing: 0.01em;
-  text-transform: lowercase;
-  font-variation-settings: 'wght' 100;  /* very thin */
-
-  /* Same monospace grid as the wordmark. */
-  font-kerning: none;
-  font-variant-ligatures: none;
-  font-feature-settings: 'kern' off, 'liga' off, 'calt' off;
+  z-index: 5;
 
   opacity: 0;                            /* revealed with the resting state */
   transition: opacity 0.1s ease;
@@ -28,12 +14,39 @@
   opacity: 1;
 }
 
-.services__head {
-  margin: 0 0 0.9em;
-}
-
 .services__list {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;                                /* flush — no hairline between bars */
+}
+
+/* Each line: a thin, full-width bar. */
+.services__bar {
+  width: 100%;
+  padding: 0.35rem clamp(1rem, 2.5vw, 2rem);
+  text-align: right;
+
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+  font-variation-settings: 'wght' 100;   /* very thin */
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: 'kern' off, 'liga' off, 'calt' off;
+}
+
+/* Alternating fill: odd bars inverted, even bars on the page color. */
+.services__bar:nth-child(odd) {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+.services__bar:nth-child(even) {
+  background: transparent;               /* shows the page color */
+  color: var(--color-fg);
 }
