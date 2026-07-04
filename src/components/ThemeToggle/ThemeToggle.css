@@ -1,7 +1,7 @@
 .theme-toggle {
   position: fixed;
-  top: clamp(1rem, 2.5vw, 2rem);
-  right: clamp(1rem, 2.5vw, 2rem);
+  top: var(--edge);
+  right: var(--edge);
   z-index: 10;
 
   display: grid;

@@ -1,7 +1,7 @@
 .services {
   position: fixed;
   left: 0;
-  right: 0;
+  right: var(--edge);                    /* right edge aligns with the toggle */
   top: 50%;
   transform: translateY(-50%);
   z-index: 5;

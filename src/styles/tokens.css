@@ -13,6 +13,9 @@
   --font-logo:    'Monstera', ui-monospace, monospace; /* logo "SO" ONLY */
   --font-display: 'Purple Haze', ui-monospace, monospace;
   --font-body:    'Rotor Overlay', ui-monospace, monospace;
+
+  /* Layout — shared corner inset (logo, toggle, wordmark, services edge) */
+  --edge: clamp(1rem, 2.5vw, 2rem);
 }
 
 /* Explicit dark theme (set by the toggle via [data-theme="dark"]) */
