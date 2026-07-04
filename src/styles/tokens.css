@@ -27,7 +27,7 @@
 [data-theme='dark'] {
   --color-bg: var(--color-ink);
   --color-fg: var(--color-paper);
-  --svc-size: 0.7rem;
+  --svc-size: 0.76rem;
   --svc-wght: 250;
 }
 
@@ -36,7 +36,7 @@
   :root:not([data-theme]) {
     --color-bg: var(--color-ink);
     --color-fg: var(--color-paper);
-    --svc-size: 0.7rem;
+    --svc-size: 0.76rem;
     --svc-wght: 250;
   }
 }
