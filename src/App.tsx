@@ -21,7 +21,6 @@ interface Wipe {
 
 export default function App() {
   const { theme, toggle } = useTheme()
-  const [resolved, setResolved] = useState(prefersReducedMotion)
   const [wipe, setWipe] = useState<Wipe | null>(null)
   const [locked, setLocked] = useState(true)
 
@@ -72,10 +71,8 @@ export default function App() {
     <>
       <Logo />
       <ThemeToggle theme={theme} onToggle={toggle} />
-      <main className="stage">
-        <Title resolved={resolved} onResolve={() => setResolved(true)} />
-      </main>
-      <Services resolved={resolved} locked={locked} onFlipPage={flipPage} />
+      <Title />
+      <Services resolved locked={locked} onFlipPage={flipPage} />
 
       {wipe && (
         <div
