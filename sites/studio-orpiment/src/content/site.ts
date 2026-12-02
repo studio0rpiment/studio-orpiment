@@ -11,6 +11,8 @@ export const site = {
    */
   email: 'info@orpiment.studio',
   kpSite: { href: 'https://kevinpatton.site', label: 'kevinpatton.site' },
+  /** the full archive of work, linked from the Studio section */
+  archive: { href: 'https://cv.kevinpatton.site/', label: 'cv.kevinpatton.site' },
 }
 
 export const nav = [

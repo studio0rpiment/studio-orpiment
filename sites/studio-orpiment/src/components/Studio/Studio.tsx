@@ -15,7 +15,7 @@ export default function Studio({ bio, collaborators }: Props) {
           <p key={p.slice(0, 24)}>{p}</p>
         ))}
         <p>
-          Academic work and the full archive: <a href={site.kpSite.href}>{site.kpSite.label}</a>
+          Academic work and the full archive: <a href={site.archive.href}>{site.archive.label}</a>
         </p>
       </div>
       <div className="studio__side">
