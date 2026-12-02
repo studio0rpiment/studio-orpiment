@@ -1,0 +1,46 @@
+.stage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 6rem 1.5rem;
+  overflow: visible;         /* let the big type spill out of the stage */
+}
+
+/* Lid flood — the eyelids themselves become the wipe. A pair of lids sits on
+   the clicked line (--wy) and keeps opening (scaling up and out) until they
+   flood the screen with the opposite colour; App swaps the theme on the
+   upper lid's animationend. */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.wipe__lid {
+  position: fixed;
+  left: 15vw;
+  width: 70vw;
+  height: var(--eyelid-h);       /* starts matching the open eyelid */
+  fill: var(--w-fill);           /* flood colour, then resolves to theme bg */
+  overflow: visible;
+  animation: lid-flood var(--wipe-dur) ease-in forwards;
+  transition: fill var(--resolve-dur) ease;   /* colour resolve after flood */
+}
+
+.wipe__lid--upper {
+  bottom: calc(100vh - var(--wy));
+  transform-origin: bottom center;
+}
+
+.wipe__lid--lower {
+  top: var(--wy);
+  transform-origin: top center;
+}
+
+/* Grow tall (cover the screen height) and wide (past both edges) so the on-
+   screen part of the lobe fills everything before the theme swaps. */
+@keyframes lid-flood {
+  from { transform: scale(1, 1); }
+  to   { transform: scale(6, 60); }
+}

@@ -1,0 +1,24 @@
+.title {
+  margin: 0;
+  color: var(--color-fg);
+}
+
+/* Rotor wordmark (the resting state), pinned bottom-left. */
+.title__rotor {
+  position: fixed;
+  left: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 2rem);
+  z-index: 10;
+
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+
+  /* Rotor's glyphs all share one advance (0.654em), so it's monospaced by
+     design — we just switch off kerning/ligatures so nothing pulls letters
+     off that fixed grid. */
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: 'kern' off, 'liga' off, 'calt' off;
+}

@@ -1,0 +1,30 @@
+/*
+ * Fonts shared with the main studio-orpiment site, plus Purple Haze (Sound).
+ *   - Monstera      — LOGO ONLY ("SO"). Never use for body/display text.
+ *   - Purple Haze   — variable display font (axes: wght 100-900, wdth 100-900)
+ *   - Rotor Overlay — body / wordmark
+ */
+
+@font-face {
+  font-family: 'Monstera';
+  src: url('../assets/fonts/Monstera-Bold.ttf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Purple Haze';
+  src: url('../assets/fonts/PurpleHaze-Variable_v0.6.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rotor Overlay';
+  src: url('../assets/fonts/rotor-Variable_overlay.ttf');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

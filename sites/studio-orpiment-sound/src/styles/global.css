@@ -1,0 +1,22 @@
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.35s ease, color 0.35s ease;
+  /* Stop iOS pull-to-refresh / overscroll so the pull gesture is ours. */
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;   /* type can bleed past the edges without a scrollbar */
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: var(--color-orpiment);
+  color: var(--color-ink);
+}

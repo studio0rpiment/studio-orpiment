@@ -1,0 +1,57 @@
+/* Studio Orpiment Sound — design tokens */
+:root {
+  /* Raw palette (shared with main studio-orpiment site) */
+  --color-paper:     #F5F4ED;
+  --color-ink:       #2B1810;
+  --color-orpiment:  #EEBD34;
+
+  /* Semantic colors — light is the base; dark inverts below */
+  --color-bg: var(--color-paper);
+  --color-fg: var(--color-ink);
+
+  /* Services text — light mode gets a touch larger/heavier to compensate for
+     thin type reading lighter on a light background. Dark reverts below. */
+  --svc-size: 0.76rem;
+  --svc-wght: 330;
+
+  /* Type */
+  --font-logo:    'Monstera', ui-monospace, monospace; /* logo "SO" ONLY */
+  --font-display: 'Purple Haze', ui-monospace, monospace;
+  --font-body:    'Rotor Overlay', ui-monospace, monospace;
+
+  /* Layout — shared corner inset (logo, toggle, wordmark, services edge) */
+  --edge: clamp(1rem, 2.5vw, 2rem);
+
+  /* Motion — services word slide + letter-rotation timing */
+  --word-dur:       0.45s;
+  --rotate-dur:     0.4s;
+  --rotate-ease:    cubic-bezier(0.34, 1.56, 0.64, 1); /* ease-out w/ overshoot */
+  --rotate-stagger: 0.03s;                              /* per-letter delay */
+
+  /* Eyelid — open depth of the downward lobe (peak at page center) */
+  --eyelid-h: 5rem;
+  --eyelid-h-shift: 9rem;   /* higher excursion in Shift mode */
+
+  /* Page flip — lids flood the screen on click, then the fill resolves to the
+     opposite light/dark before the theme swaps underneath. */
+  --wipe-dur: 0.7s;
+  --resolve-dur: 0.4s;
+}
+
+/* Explicit dark theme (set by the toggle via [data-theme="dark"]) */
+[data-theme='dark'] {
+  --color-bg: var(--color-ink);
+  --color-fg: var(--color-paper);
+  --svc-size: 0.76rem;
+  --svc-wght: 250;
+}
+
+/* System default before/without JS: follow OS when no explicit choice is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: var(--color-ink);
+    --color-fg: var(--color-paper);
+    --svc-size: 0.76rem;
+    --svc-wght: 250;
+  }
+}
