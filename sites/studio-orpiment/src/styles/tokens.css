@@ -1,9 +1,7 @@
 /* Studio Orpiment — design tokens */
 :root {
-  /* palette, as HSL channels so every tint is the same colour at another alpha */
-  --paper: 52.5 28.6% 94.5%;
-  --chocolate: 17.8 45.8% 11.6%;
-  --orpiment: 44.2 84.5% 56.9%;
+  /* the palette's HSL channels (--paper, --chocolate, --orpiment) come from
+     packages/shared/palette.css, imported in global.css */
 
   --color-bg: hsl(var(--paper));
   --color-ink: hsl(var(--chocolate));       /* blocks, type */

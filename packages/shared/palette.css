@@ -1,0 +1,9 @@
+/* Studio Orpiment palette, used by both sites.
+   HSL channels, so every tint is the same colour at another alpha:
+   hsl(var(--orpiment)) is the solid colour, hsl(var(--orpiment) / 0.6) a tint.
+   paper #F5F4ED, chocolate #2B1810, orpiment #EEBD34 */
+:root {
+  --paper: 52.5 28.6% 94.5%;
+  --chocolate: 17.8 45.8% 11.6%;
+  --orpiment: 44.2 84.5% 56.9%;
+}

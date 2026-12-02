@@ -5,6 +5,10 @@ import path from 'path'
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+      // the palette and fonts both sites use
+      '@shared': path.resolve(__dirname, '../../packages/shared'),
+    },
   },
 })

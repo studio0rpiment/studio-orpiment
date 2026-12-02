@@ -1,0 +1,12 @@
+{
+  "name": "studio-orpiment-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["sites/*", "packages/*"],
+  "scripts": {
+    "dev:studio": "npm run dev -w studio-orpiment",
+    "dev:sound": "npm run dev -w studio-orpiment-sound",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

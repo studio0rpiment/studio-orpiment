@@ -26,7 +26,7 @@
 /* Text + labels. */
 @font-face {
   font-family: 'Rotor Overlay';
-  src: url('../assets/fonts/rotor-Variable_overlay.ttf') format('truetype');
+  src: url('@shared/fonts/rotor-Variable_overlay.ttf') format('truetype');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -35,7 +35,7 @@
 /* Logo only — the two-letter SO. Never used for text. */
 @font-face {
   font-family: 'Monstera';
-  src: url('../assets/fonts/Monstera-Bold.ttf') format('truetype');
+  src: url('@shared/fonts/Monstera-Bold.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: block;

@@ -1,9 +1,10 @@
 /* Studio Orpiment Sound — design tokens */
 :root {
-  /* Raw palette (shared with main studio-orpiment site) */
-  --color-paper:     #F5F4ED;
-  --color-ink:       #2B1810;
-  --color-orpiment:  #EEBD34;
+  /* Raw palette: the HSL channels come from packages/shared/palette.css,
+     imported in main.tsx */
+  --color-paper:     hsl(var(--paper));
+  --color-ink:       hsl(var(--chocolate));
+  --color-orpiment:  hsl(var(--orpiment));
 
   /* Semantic colors — light is the base; dark inverts below */
   --color-bg: var(--color-paper);

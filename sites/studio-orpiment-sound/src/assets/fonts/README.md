@@ -1,6 +1,5 @@
-Place font files here:
+Fonts only the sound site uses: Purple Haze and Overpass Mono.
 
-  RotorOverlay-VF.woff2   (variable — body + wordmark)
-  Monstera.woff2          (SO logo)
-
-If your filenames differ, update the URLs in `src/styles/fonts.css`.
+Monstera (the SO logo) and Rotor Overlay (text and wordmark) are used by both
+sites and are in `packages/shared/fonts/`. The `@font-face` rules are in
+`src/styles/fonts.css`.

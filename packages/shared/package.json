@@ -1,0 +1,6 @@
+{
+  "name": "@studio-orpiment/shared",
+  "private": true,
+  "version": "0.0.1",
+  "description": "The palette and the fonts that both Studio Orpiment sites use."
+}
