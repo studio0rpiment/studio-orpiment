@@ -21,12 +21,6 @@ Stands: This document was started by the dashboard coordinator to carry security
 
 ## Known problems
 
-<!-- security:start: written by the dashboard coordinator from the daily security check. Replaced on every run: do not edit between these two comment lines. A finding leaves when the check no longer reports it. Report: ~/__DEV/SEcurityCheck/reports/2026-12-02.md -->
-Security check of 2026-12-02, 1 finding:
-
-- **studio-orpiment: cross-spawn 7.0.6 (via @react-three/drei > cross-env), critical.** vulnerable 7.0.0 – 7.0.6; patched >=7.1.0. Command injection on Windows when spawning batch files (GHSA-ghv9-86vm-4v8m)
-<!-- security:end -->
-
 ## Later
 
 ## Notes
