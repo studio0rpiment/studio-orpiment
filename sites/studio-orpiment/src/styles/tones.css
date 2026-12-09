@@ -176,3 +176,45 @@
   background-clip: text;
   -webkit-text-fill-color: var(--tone-text-fill, currentColor);
 }
+
+/* project palette: EVALUATE(S) — its dark view: deep-space navy ground, bright teal type, bands, and lines */
+:root {
+  --evaluates-navy: 237.3 37.9% 11.4%;
+  --evaluates-teal: 180 65% 58%;
+}
+[data-tone='evaluates'] {
+  --color-bg: hsl(var(--evaluates-navy));
+  --color-ink: hsl(var(--evaluates-teal));
+  --color-ink-soft: hsl(var(--evaluates-teal) / 0.8);
+  --color-rule: hsl(var(--evaluates-teal) / 0.3);
+  --color-block: hsl(var(--evaluates-teal));
+  --color-on-block: hsl(var(--evaluates-navy));
+}
+
+/* project palette: Hand Drawn — near-black ground, its yellow for type, bands, and lines */
+:root {
+  --handdrawn-black: 60 5.9% 6.7%;
+  --handdrawn-yellow: 50.3 98.2% 56.7%;
+}
+[data-tone='handdrawn'] {
+  --color-bg: hsl(var(--handdrawn-black));
+  --color-ink: hsl(var(--handdrawn-yellow));
+  --color-ink-soft: hsl(var(--handdrawn-yellow) / 0.75);
+  --color-rule: hsl(var(--handdrawn-yellow) / 0.28);
+  --color-block: hsl(var(--handdrawn-yellow));
+  --color-on-block: hsl(var(--handdrawn-black));
+}
+
+/* project palette: Variable Machine — its dark view: green-black ground, the green of things you click for type, bands, and lines */
+:root {
+  --vm-black: 144 12.8% 7.6%;
+  --vm-green: 120 85.2% 65.5%;
+}
+[data-tone='vm'] {
+  --color-bg: hsl(var(--vm-black));
+  --color-ink: hsl(var(--vm-green));
+  --color-ink-soft: hsl(var(--vm-green) / 0.75);
+  --color-rule: hsl(var(--vm-green) / 0.28);
+  --color-block: hsl(var(--vm-green));
+  --color-on-block: hsl(var(--vm-black));
+}
