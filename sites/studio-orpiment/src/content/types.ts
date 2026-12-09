@@ -93,6 +93,12 @@ export type Project = {
    * slide is up (on screens with a pointer); the photograph is the still
    */
   embed?: string
+  /**
+   * a muted, looping capture of the project, played over its photograph
+   * while its slide is up (not when reduced motion is asked for); the
+   * photograph is the still
+   */
+  video?: string
 }
 
 export type CaseStudy = {

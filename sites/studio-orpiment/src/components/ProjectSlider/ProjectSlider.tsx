@@ -1,6 +1,7 @@
 import { AnimationEvent, CSSProperties } from 'react'
 import SlideCard from '../SlideCard/SlideCard'
 import LiveEmbed from '../LiveEmbed/LiveEmbed'
+import SlideVideo from '../SlideVideo/SlideVideo'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import SlideNav from '../SlideNav/SlideNav'
@@ -60,6 +61,9 @@ export default function ProjectSlider({ slides, index, previous, direction, onPr
             />
             {s.embed && live && (state === 'active' || state === 'entering') && (
               <LiveEmbed src={s.embed} title={s.title} />
+            )}
+            {s.video && !reduced && (state === 'active' || state === 'entering') && (
+              <SlideVideo src={s.video} poster={s.image} />
             )}
           </div>
         )
