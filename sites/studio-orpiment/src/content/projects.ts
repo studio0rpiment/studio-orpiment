@@ -64,7 +64,7 @@ export const projects: Project[] = [
     about: 'A freeform board on which a group evaluates creative work together: notes, vote dots, ballots, and short audio and video snippets, moved live by everyone on it. It grew out of the board mode of DECIDE(S).',
     image: `${P}/evaluates/evaluates-board-poster.jpg`,
     tone: 'evaluates',
-    alt: 'An EVALUATE(S) board on dark blue: three photo cards labelled Option A, B and C, with round vote dots carrying initials on two of them.',
+    alt: 'An EVALUATE(S) board on dark blue: three photo cards labelled Option A, B and C carrying round vote dots with initials, beside an open ballot that asks which mockup goes to print.',
     focus: '50% 0%',
     video: `${P}/evaluates/evaluates-board.mp4`,
     href: 'https://evaluates.orpiment.studio',
