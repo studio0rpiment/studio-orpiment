@@ -1,6 +1,7 @@
 import SectionHead from '../SectionHead/SectionHead'
 import Facts from '../Facts/Facts'
 import ChapterRow from '../ChapterRow/ChapterRow'
+import MediaRow from '../MediaRow/MediaRow'
 import type { CaseStudy as Study } from '../../content/types'
 import './CaseStudy.css'
 
@@ -22,6 +23,12 @@ export default function CaseStudy({ study, action }: Props) {
           <img src={study.cover.src} alt={study.cover.caption ?? ''} loading="lazy" decoding="async" />
           {study.cover.caption && <figcaption className="eyebrow">{study.cover.caption}</figcaption>}
         </figure>
+      )}
+
+      {study.opening && (
+        <div className="grid case-study__opening">
+          <MediaRow items={study.opening} />
+        </div>
       )}
 
       <div className="grid case-study__lead">

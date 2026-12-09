@@ -34,19 +34,16 @@ export const decides: CaseStudy = {
   ],
   intro:
     'DECIDE(S) brings everything into one place: load the audio, play any version, and highlight a specific section of a take to point to exactly what you mean. It supports group discussion, section-level audio highlights, and real-time collaboration for everyone involved in the production. Video is supported as well, so projects that need to deliver visual or social media content can be directly integrated.',
+  opening: [
+    clip('tour-takes', 'Takes. Azolia, Begegnung mit Rilke.', 4),
+    clip('tour-songs', 'Songs', 4),
+    clip('tour-board', 'Board', 4),
+  ],
   chapters: [
     {
       id: 'problem',
       title: 'The problem',
       blocks: [
-        {
-          kind: 'media',
-          items: [
-            clip('tour-takes', 'Takes. Azolia, Begegnung mit Rilke.', 4),
-            clip('tour-songs', 'Songs', 4),
-            clip('tour-board', 'Board', 4),
-          ],
-        },
         {
           kind: 'text',
           heading: 'A record is a stack of decisions.',

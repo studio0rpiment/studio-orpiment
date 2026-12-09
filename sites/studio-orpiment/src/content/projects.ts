@@ -134,11 +134,12 @@ export const projects: Project[] = [
     year: '2024–26',
     lines: ['Websites and identities for', 'musicians and performers'],
     disciplines: ['Web', 'Identity', 'Design'],
-    about: 'Websites and visual identities for musicians and performers, designed and built in the same studio.',
+    about: 'Websites and visual identities for musicians and performers, each with an admin the artist keeps the site current in.',
     image: `${P}/sites-for-artists/ulrike-schwarz.jpg`,
     tone: 'ulrike',
     alt: 'The home page of Ulrike Schwarz’s website: a portrait with her saxophone beside her name.',
     focus: '62% 40%',
+    caseStudy: 'sites-for-artists',
     href: 'https://ulrikeschwarzmusik.com',
   },
   {

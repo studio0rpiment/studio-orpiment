@@ -10,6 +10,7 @@ import SiteFooter from './components/SiteFooter/SiteFooter'
 import { useRoute, useScrollOnRoute } from './hooks/useRoute'
 import { wayside } from './content/wayside'
 import { decides } from './content/decides'
+import { sitesForArtists } from './content/sitesForArtists'
 import { projects, slideshow } from './content/projects'
 import { services, soundLine, studio } from './content/site'
 import { shuffleAfterFirst } from './lib/shuffle'
@@ -22,7 +23,7 @@ import type { CaseStudy, Tone } from './content/types'
 const slideOrder = shuffleAfterFirst(slideshow)
 
 /** the in-site case studies, by slug */
-const studies = [wayside, decides]
+const studies = [wayside, decides, sitesForArtists]
 
 /**
  * The home page. With a case study open (/work/<slug>) the page is just its

@@ -110,6 +110,8 @@ export type CaseStudy = {
   intro: string
   /** full-bleed photograph opening the case study */
   cover?: MediaItem
+  /** a row of media opening the case study, above the introduction */
+  opening?: MediaItem[]
   chapters: Chapter[]
 }
 
